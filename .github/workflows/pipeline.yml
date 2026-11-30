@@ -21,7 +21,7 @@ on:
 
 jobs:
   pipeline:
-    uses: digitalservicebund/ris-migration-common/.github/workflows/pipeline.yml@4982ad5b059cb93fff4e87c2ca55297ba97a839c
+    uses: digitalservicebund/ris-migration-common/.github/workflows/pipeline.yml@f06bc0486434e35ed2626bc096883716379f81c9
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       REPORTS_BUCKET_ACCESS_KEY_ID: ${{ secrets.REPORTS_BUCKET_ACCESS_KEY_ID }}
