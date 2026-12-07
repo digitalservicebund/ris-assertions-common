@@ -31,16 +31,15 @@ public final class XmlElementAssert<P> {
    * @return this assertion for further chaining
    */
   public XmlElementAssert<P> hasAttributes(Map<String, String> attrs) {
-    attrs.forEach(
-        (attr, value) -> {
-          Node attrNode = XmlAssert.getAttrNode(node, attr, paths.namespaces());
-          assertThat(attrNode)
-              .as("attribute '%s' not found on element at path '%s'", attr, path)
-              .isNotNull();
-          assertThat(attrNode.getNodeValue())
-              .as("value of attribute '%s' on element at path '%s'", attr, path)
-              .isEqualTo(value);
-        });
+    attrs.forEach((attr, value) -> {
+      Node attrNode = XmlAssert.getAttrNode(node, attr, paths.namespaces());
+      assertThat(attrNode)
+          .as("attribute '%s' not found on element at path '%s'", attr, path)
+          .isNotNull();
+      assertThat(attrNode.getNodeValue())
+          .as("value of attribute '%s' on element at path '%s'", attr, path)
+          .isEqualTo(value);
+    });
     return this;
   }
 
