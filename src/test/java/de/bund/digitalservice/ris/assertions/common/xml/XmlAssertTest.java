@@ -147,10 +147,9 @@ class XmlAssertTest {
   @Test
   void hasElementOnlyOnce_multipleMatches_fails() {
     XmlAssert xmlAssert = assertThatXml(XML);
-    assertThatThrownBy(
-            () ->
-                xmlAssert.hasElementOnlyOnce(
-                    "akn:akomaNtoso/akn:doc/akn:meta/akn:classification/akn:keyword"))
+    assertThatThrownBy(() ->
+            xmlAssert.hasElementOnlyOnce(
+                "akn:akomaNtoso/akn:doc/akn:meta/akn:classification/akn:keyword"))
         .isInstanceOf(AssertionError.class);
   }
 
@@ -167,10 +166,9 @@ class XmlAssertTest {
   @Test
   void hasElements_wrongCount_fails() {
     XmlAssert xmlAssert = assertThatXml(XML);
-    assertThatThrownBy(
-            () ->
-                xmlAssert.hasElements(
-                    "akn:akomaNtoso/akn:doc/akn:meta/akn:classification/akn:keyword", 1))
+    assertThatThrownBy(() ->
+            xmlAssert.hasElements(
+                "akn:akomaNtoso/akn:doc/akn:meta/akn:classification/akn:keyword", 1))
         .isInstanceOf(AssertionError.class);
   }
 
