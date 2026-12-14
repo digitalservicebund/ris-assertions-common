@@ -6,7 +6,7 @@ plugins {
   id("io.spring.dependency-management") version "1.1.7"
   id("org.sonarqube") version "7.6.0.18749"
   id("com.diffplug.spotless") version "8.12.0"
-  id("com.github.jk1.dependency-license-report") version "3.1.5"
+  id("com.github.jk1.dependency-license-report") version "3.1.6"
   id("jacoco")
   id("checkstyle")
   id("io.qameta.allure") version "4.3.1"
@@ -26,7 +26,7 @@ java {
   }
 }
 
-val allureVersion = "3.1.1"
+val allureVersion = "3.2.0"
 
 dependencyManagement {
   imports {
