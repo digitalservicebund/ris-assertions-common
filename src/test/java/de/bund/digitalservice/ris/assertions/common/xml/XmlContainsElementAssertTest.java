@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.Map;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -74,12 +75,14 @@ class XmlContainsElementAssertTest {
 
   /** Passes when at least one candidate has the attribute value. */
   @Test
+  @DisplayName("When asserting an attribute value, given a candidate with that value, then the assertion succeeds")
   void hasAttribute_matchingElement_succeeds() {
     assertThatXml(XML).containsElement(KEYWORD_PATH).hasAttribute("showAs", "kw1");
   }
 
   /** Fails when the attribute exists on candidates but none has the expected value. */
   @Test
+  @DisplayName("When asserting an attribute value, given no candidate with that value, then the assertion fails")
   void hasAttribute_noMatchingValue_fails() {
     XmlContainsElementAssert<?> containsAssert = assertThatXml(XML).containsElement(KEYWORD_PATH);
     assertThatThrownBy(() -> containsAssert.hasAttribute("showAs", "nonexistent"))
@@ -88,6 +91,7 @@ class XmlContainsElementAssertTest {
 
   /** Fails when no candidate has the attribute at all. */
   @Test
+  @DisplayName("When asserting an attribute value, given no candidate with that attribute, then the assertion fails")
   void hasAttribute_absentAttributeName_fails() {
     XmlContainsElementAssert<?> containsAssert = assertThatXml(XML).containsElement(KEYWORD_PATH);
     assertThatThrownBy(() -> containsAssert.hasAttribute("missing", "value"))
@@ -96,6 +100,7 @@ class XmlContainsElementAssertTest {
 
   /** Fails when the path matches no element, as there is no candidate to satisfy the constraint. */
   @Test
+  @DisplayName("When asserting an attribute value, given a path matching no element, then the assertion fails")
   void hasAttribute_emptyNodeList_fails() {
     XmlContainsElementAssert<?> containsAssert =
         assertThatXml(XML).containsElement("akn:akomaNtoso/akn:doc/akn:meta/akn:missing");
@@ -107,6 +112,7 @@ class XmlContainsElementAssertTest {
 
   /** Passes when one candidate has all expected attribute values. */
   @Test
+  @DisplayName("When asserting several attribute values, given a candidate with all values, then the assertion succeeds")
   void hasAttributes_allMatch_succeeds() {
     assertThatXml(XML)
         .containsElement(KEYWORD_PATH)
@@ -115,6 +121,7 @@ class XmlContainsElementAssertTest {
 
   /** Fails when a candidate matches only some of the expected attribute values. */
   @Test
+  @DisplayName("When asserting several attribute values, given a candidate with only some values, then the assertion fails")
   void hasAttributes_partialMatch_fails() {
     Map<String, String> attrs = Map.of("showAs", "kw1", "refersTo", "WRONG");
     XmlContainsElementAssert<?> containsAssert = assertThatXml(XML).containsElement(KEYWORD_PATH);
@@ -126,12 +133,14 @@ class XmlContainsElementAssertTest {
 
   /** Passes when at least one candidate has the text. */
   @Test
+  @DisplayName("When asserting a text, given a candidate with that text, then the assertion succeeds")
   void hasText_matchingElement_succeeds() {
     assertThatXml(XML).containsElement(KEYWORD_PATH).hasText("alpha");
   }
 
   /** Fails when no candidate has the text. */
   @Test
+  @DisplayName("When asserting a text, given no candidate with that text, then the assertion fails")
   void hasText_noMatchingElement_fails() {
     XmlContainsElementAssert<?> containsAssert = assertThatXml(XML).containsElement(KEYWORD_PATH);
     assertThatThrownBy(() -> containsAssert.hasText("gamma")).isInstanceOf(AssertionError.class);
@@ -141,6 +150,7 @@ class XmlContainsElementAssertTest {
 
   /** Passes when one candidate ({@code kw2}) satisfies both the attribute and the text. */
   @Test
+  @DisplayName("When asserting an attribute value and a text, given a candidate with both, then the assertion succeeds")
   void combinedAttrAndText_bothMatch_succeeds() {
     assertThatXml(XML).containsElement(KEYWORD_PATH).hasAttribute("showAs", "kw2").hasText("beta");
   }
@@ -150,6 +160,7 @@ class XmlContainsElementAssertTest {
    * {@code beta} belongs to {@code kw2}.
    */
   @Test
+  @DisplayName("When asserting an attribute value and a text, given they match different candidates, then the assertion fails")
   void combinedAttrAndText_attrMatchesButTextDiffers_fails() {
     XmlContainsElementAssert<?> containsAssert =
         assertThatXml(XML).containsElement(KEYWORD_PATH).hasAttribute("showAs", "kw1");
@@ -158,6 +169,7 @@ class XmlContainsElementAssertTest {
 
   /** Chained {@code hasAttribute} calls accumulate and hold on the same candidate ({@code kw1}). */
   @Test
+  @DisplayName("When asserting two attribute values, given a candidate with both values, then the assertion succeeds")
   void multipleHasAttribute_bothMustHoldOnSameNode_succeeds() {
     assertThatXml(XML)
         .containsElement(KEYWORD_PATH)
@@ -170,6 +182,7 @@ class XmlContainsElementAssertTest {
    * showAs="kw1"} and {@code refersTo="term2"}.
    */
   @Test
+  @DisplayName("When asserting two attribute values, given they match different candidates, then the assertion fails")
   void multipleHasAttribute_noSingleNodeSatisfiesBoth_fails() {
     XmlContainsElementAssert<?> containsAssert =
         assertThatXml(XML).containsElement(KEYWORD_PATH).hasAttribute("showAs", "kw1");
@@ -181,12 +194,14 @@ class XmlContainsElementAssertTest {
 
   /** Passes when at least one candidate has the attribute, regardless of its value. */
   @Test
+  @DisplayName("When asserting an attribute is present, given a candidate with that attribute, then the assertion succeeds")
   void hasAttributeKey_presentAttribute_succeeds() {
     assertThatXml(XML).containsElement(KEYWORD_PATH).hasAttributeKey("showAs");
   }
 
   /** Fails when no candidate has the attribute. */
   @Test
+  @DisplayName("When asserting an attribute is present, given no candidate with that attribute, then the assertion fails")
   void hasAttributeKey_absentAttribute_fails() {
     XmlContainsElementAssert<?> containsAssert = assertThatXml(XML).containsElement(KEYWORD_PATH);
     assertThatThrownBy(() -> containsAssert.hasAttributeKey("missing"))
@@ -195,6 +210,7 @@ class XmlContainsElementAssertTest {
 
   /** Fails when the path matches no element, as there is no candidate to satisfy the constraint. */
   @Test
+  @DisplayName("When asserting an attribute is present, given a path matching no element, then the assertion fails")
   void hasAttributeKey_emptyNodeList_fails() {
     XmlContainsElementAssert<?> containsAssert =
         assertThatXml(XML).containsElement("akn:akomaNtoso/akn:doc/akn:meta/akn:missing");
@@ -204,6 +220,7 @@ class XmlContainsElementAssertTest {
 
   /** An attribute-presence constraint combines with an attribute-value constraint on one node. */
   @Test
+  @DisplayName("When asserting an attribute is present and another attribute value, given a candidate satisfying both, then the assertion succeeds")
   void hasAttributeKey_combinedWithHasAttribute_bothMustHoldOnSameNode_succeeds() {
     assertThatXml(XML)
         .containsElement(KEYWORD_PATH)
@@ -215,12 +232,14 @@ class XmlContainsElementAssertTest {
 
   /** Passes when no candidate has the attribute value. */
   @Test
+  @DisplayName("When asserting no element has an attribute value, given no candidate with that value, then the assertion succeeds")
   void doesNotContainElement_noMatchingValue_succeeds() {
     assertThatXml(XML).doesNotContainElement(KEYWORD_PATH).hasAttribute("showAs", "nonexistent");
   }
 
   /** Fails when any candidate has the attribute value. */
   @Test
+  @DisplayName("When asserting no element has an attribute value, given a candidate with that value, then the assertion fails")
   void doesNotContainElement_matchingValue_fails() {
     XmlContainsElementAssert<?> noContainsAssert =
         assertThatXml(XML).doesNotContainElement(KEYWORD_PATH);
@@ -230,12 +249,14 @@ class XmlContainsElementAssertTest {
 
   /** Passes when no candidate has the attribute. */
   @Test
+  @DisplayName("When asserting no element has an attribute, given no candidate with that attribute, then the assertion succeeds")
   void doesNotContainElement_absentAttributeKey_succeeds() {
     assertThatXml(XML).doesNotContainElement(KEYWORD_PATH).hasAttributeKey("missing");
   }
 
   /** Fails when any candidate has the attribute, regardless of its value. */
   @Test
+  @DisplayName("When asserting no element has an attribute, given a candidate with that attribute, then the assertion fails")
   void doesNotContainElement_presentAttributeKey_fails() {
     XmlContainsElementAssert<?> noContainsAssert =
         assertThatXml(XML).doesNotContainElement(KEYWORD_PATH);
@@ -245,6 +266,7 @@ class XmlContainsElementAssertTest {
 
   /** Passes when the path matches no element, as there is no candidate that could match. */
   @Test
+  @DisplayName("When asserting no element has an attribute value, given a path matching no element, then the assertion succeeds")
   void doesNotContainElement_emptyNodeList_succeeds() {
     assertThatXml(XML)
         .doesNotContainElement("akn:akomaNtoso/akn:doc/akn:meta/akn:missing")
@@ -253,12 +275,14 @@ class XmlContainsElementAssertTest {
 
   /** Passes when no candidate has the text. */
   @Test
+  @DisplayName("When asserting no element has a text, given no candidate with that text, then the assertion succeeds")
   void doesNotContainElement_noMatchingText_succeeds() {
     assertThatXml(XML).doesNotContainElement(KEYWORD_PATH).hasText("gamma");
   }
 
   /** Fails when any candidate has the text. */
   @Test
+  @DisplayName("When asserting no element has a text, given a candidate with that text, then the assertion fails")
   void doesNotContainElement_matchingText_fails() {
     XmlContainsElementAssert<?> noContainsAssert =
         assertThatXml(XML).doesNotContainElement(KEYWORD_PATH);
@@ -269,6 +293,7 @@ class XmlContainsElementAssertTest {
 
   /** {@code and()} returns the very {@link XmlAssert} the builder was created from. */
   @Test
+  @DisplayName("When calling and, given a constraint builder, then the parent XML assertion is returned")
   void and_returnsParentXmlAssert() {
     XmlAssert parent = assertThatXml(XML);
     XmlAssert returned = parent.containsElement(KEYWORD_PATH).hasAttribute("showAs", "kw1").and();
