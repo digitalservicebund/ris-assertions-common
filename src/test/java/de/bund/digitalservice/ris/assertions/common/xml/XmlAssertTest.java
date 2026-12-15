@@ -57,7 +57,8 @@ class XmlAssertTest {
 
   /** Whitespace around {@code /} separators is removed and the path is made absolute. */
   @Test
-  @DisplayName("When cleaning an XPath, given whitespace around the separators, then the whitespace is removed and the path is made absolute")
+  @DisplayName(
+      "When cleaning an XPath, given whitespace around the separators, then the whitespace is removed and the path is made absolute")
   void toCleanedAbsoluteXPath_stripsSegmentWhitespace() {
     assertThat(XmlAssert.toCleanedAbsoluteXPath("akn:a / akn:b / akn:c"))
         .isEqualTo("/akn:a/akn:b/akn:c");
@@ -65,14 +66,16 @@ class XmlAssertTest {
 
   /** A relative path without whitespace only gains the leading {@code /}. */
   @Test
-  @DisplayName("When cleaning an XPath, given a relative path without whitespace, then only a leading slash is added")
+  @DisplayName(
+      "When cleaning an XPath, given a relative path without whitespace, then only a leading slash is added")
   void toCleanedAbsoluteXPath_noWhitespace_unchanged() {
     assertThat(XmlAssert.toCleanedAbsoluteXPath("akn:a/akn:b")).isEqualTo("/akn:a/akn:b");
   }
 
   /** An already absolute path is not prefixed twice: the empty first segment is dropped. */
   @Test
-  @DisplayName("When cleaning an XPath, given an already absolute path, then the leading slash is not duplicated")
+  @DisplayName(
+      "When cleaning an XPath, given an already absolute path, then the leading slash is not duplicated")
   void toCleanedAbsoluteXPath_leadingSlash_droppedAndReAdded() {
     assertThat(XmlAssert.toCleanedAbsoluteXPath("/akn:a/akn:b")).isEqualTo("/akn:a/akn:b");
   }
@@ -84,7 +87,8 @@ class XmlAssertTest {
    * instead of the checked {@link javax.xml.xpath.XPathExpressionException}.
    */
   @Test
-  @DisplayName("When evaluating an XPath, given an invalid expression, then a runtime exception naming the expression is thrown")
+  @DisplayName(
+      "When evaluating an XPath, given an invalid expression, then a runtime exception naming the expression is thrown")
   void evalXPath_invalidExpression_throwsRuntimeException() {
     assertThatThrownBy(() -> XmlAssert.evalXPath("[[invalid]]", XML, Map.of()))
         .isInstanceOf(RuntimeException.class)
@@ -99,7 +103,8 @@ class XmlAssertTest {
    * XmlAssert$1}) is instantiated reflectively to exercise them directly.
    */
   @Test
-  @DisplayName("When looking up a prefix by namespace URI, given the XPath namespace context, then null is returned")
+  @DisplayName(
+      "When looking up a prefix by namespace URI, given the XPath namespace context, then null is returned")
   void namespaceContext_reverseLookup_returnsNull() throws Exception {
     Constructor<?> constructor =
         Class.forName(XmlAssert.class.getName() + "$1").getDeclaredConstructor(Map.class);
@@ -116,7 +121,8 @@ class XmlAssertTest {
    * {@code equals} is rejected so it cannot be mistaken for an assertion such as {@code isEqualTo}.
    */
   @Test
-  @DisplayName("When calling equals, given an XML assertion, then an UnsupportedOperationException is thrown")
+  @DisplayName(
+      "When calling equals, given an XML assertion, then an UnsupportedOperationException is thrown")
   void equals_isUnsupported() {
     XmlAssert xmlAssert = assertThatXml(XML);
     assertThatThrownBy(() -> xmlAssert.equals(xmlAssert))
@@ -126,7 +132,8 @@ class XmlAssertTest {
 
   /** {@code hashCode} is rejected, consistent with the unsupported {@code equals}. */
   @Test
-  @DisplayName("When calling hashCode, given an XML assertion, then an UnsupportedOperationException is thrown")
+  @DisplayName(
+      "When calling hashCode, given an XML assertion, then an UnsupportedOperationException is thrown")
   void hashCode_isUnsupported() {
     XmlAssert xmlAssert = assertThatXml(XML);
     assertThatThrownBy(xmlAssert::hashCode)
@@ -138,14 +145,16 @@ class XmlAssertTest {
 
   /** Passes when exactly one element exists at the path. */
   @Test
-  @DisplayName("When asserting an element exists only once, given exactly one element at the path, then the assertion succeeds")
+  @DisplayName(
+      "When asserting an element exists only once, given exactly one element at the path, then the assertion succeeds")
   void hasElementOnlyOnce_oneMatch_succeeds() {
     assertThatXml(XML).hasElementOnlyOnce("akn:akomaNtoso/akn:doc/akn:meta/akn:identification");
   }
 
   /** Fails when no element exists at the path. */
   @Test
-  @DisplayName("When asserting an element exists only once, given no element at the path, then the assertion fails")
+  @DisplayName(
+      "When asserting an element exists only once, given no element at the path, then the assertion fails")
   void hasElementOnlyOnce_noMatch_fails() {
     XmlAssert xmlAssert = assertThatXml(XML);
     assertThatThrownBy(
@@ -155,7 +164,8 @@ class XmlAssertTest {
 
   /** Fails when more than one element exists at the path (the fixture has two keywords). */
   @Test
-  @DisplayName("When asserting an element exists only once, given multiple elements at the path, then the assertion fails")
+  @DisplayName(
+      "When asserting an element exists only once, given multiple elements at the path, then the assertion fails")
   void hasElementOnlyOnce_multipleMatches_fails() {
     XmlAssert xmlAssert = assertThatXml(XML);
     assertThatThrownBy(() ->
@@ -168,7 +178,8 @@ class XmlAssertTest {
 
   /** Passes when the number of elements at the path equals the expected count. */
   @Test
-  @DisplayName("When asserting the element count at a path, given the expected number of elements, then the assertion succeeds")
+  @DisplayName(
+      "When asserting the element count at a path, given the expected number of elements, then the assertion succeeds")
   void hasElements_exactCount_succeeds() {
     assertThatXml(XML)
         .hasElements("akn:akomaNtoso/akn:doc/akn:meta/akn:classification/akn:keyword", 2);
@@ -176,7 +187,8 @@ class XmlAssertTest {
 
   /** Fails when the number of elements at the path differs from the expected count. */
   @Test
-  @DisplayName("When asserting the element count at a path, given a different number of elements, then the assertion fails")
+  @DisplayName(
+      "When asserting the element count at a path, given a different number of elements, then the assertion fails")
   void hasElements_wrongCount_fails() {
     XmlAssert xmlAssert = assertThatXml(XML);
     assertThatThrownBy(() ->
@@ -187,7 +199,8 @@ class XmlAssertTest {
 
   /** An expected count of zero asserts that the path does not exist. */
   @Test
-  @DisplayName("When asserting the element count at a path, given an expected count of zero and an absent path, then the assertion succeeds")
+  @DisplayName(
+      "When asserting the element count at a path, given an expected count of zero and an absent path, then the assertion succeeds")
   void hasElements_zero_succeedsWhenAbsent() {
     assertThatXml(XML).hasElements("akn:akomaNtoso/akn:doc/akn:meta/akn:missing", 0);
   }
@@ -199,7 +212,8 @@ class XmlAssertTest {
    * XmlContainsElementAssertTest}).
    */
   @Test
-  @DisplayName("When asserting that an element is contained, given a path, then a constraint builder is returned")
+  @DisplayName(
+      "When asserting that an element is contained, given a path, then a constraint builder is returned")
   void containsElement_returnsNonNullAssert() {
     XmlContainsElementAssert<?> result =
         assertThatXml(XML)
@@ -214,7 +228,8 @@ class XmlAssertTest {
    * (see {@link XmlContainsElementAssertTest}).
    */
   @Test
-  @DisplayName("When asserting that an element is not contained, given a path, then a negated constraint builder is returned")
+  @DisplayName(
+      "When asserting that an element is not contained, given a path, then a negated constraint builder is returned")
   void doesNotContainElement_returnsNonNullAssert() {
     XmlContainsElementAssert<?> result =
         assertThatXml(XML)
@@ -227,14 +242,16 @@ class XmlAssertTest {
 
   /** Counts elements by name at any depth ({@code //akn:keyword}), independent of their path. */
   @Test
-  @DisplayName("When asserting the element count anywhere, given the expected number of elements at any depth, then the assertion succeeds")
+  @DisplayName(
+      "When asserting the element count anywhere, given the expected number of elements at any depth, then the assertion succeeds")
   void hasElementCountAnywhere_correctCount_succeeds() {
     assertThatXml(XML).hasElementCountAnywhere("akn:keyword", 2);
   }
 
   /** Fails when the number of elements with that name anywhere differs from the expected count. */
   @Test
-  @DisplayName("When asserting the element count anywhere, given a different number of elements, then the assertion fails")
+  @DisplayName(
+      "When asserting the element count anywhere, given a different number of elements, then the assertion fails")
   void hasElementCountAnywhere_wrongCount_fails() {
     XmlAssert xmlAssert = assertThatXml(XML);
     assertThatThrownBy(() -> xmlAssert.hasElementCountAnywhere("akn:keyword", 5))
@@ -245,14 +262,16 @@ class XmlAssertTest {
 
   /** Passes when no element with that name exists at any depth. */
   @Test
-  @DisplayName("When asserting no element exists anywhere, given no element with that name, then the assertion succeeds")
+  @DisplayName(
+      "When asserting no element exists anywhere, given no element with that name, then the assertion succeeds")
   void hasNoElementAnywhere_absentElement_succeeds() {
     assertThatXml(XML).hasNoElementAnywhere("akn:ghost");
   }
 
   /** Fails when at least one element with that name exists at any depth. */
   @Test
-  @DisplayName("When asserting no element exists anywhere, given an element with that name, then the assertion fails")
+  @DisplayName(
+      "When asserting no element exists anywhere, given an element with that name, then the assertion fails")
   void hasNoElementAnywhere_presentElement_fails() {
     XmlAssert xmlAssert = assertThatXml(XML);
     assertThatThrownBy(() -> xmlAssert.hasNoElementAnywhere("akn:keyword"))
