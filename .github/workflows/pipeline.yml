@@ -21,8 +21,10 @@ on:
 
 jobs:
   pipeline:
-    uses: digitalservicebund/ris-migration-common/.github/workflows/pipeline.yml@b514fa98781cdbfbbd2f4dbc9a1b23c2c58cba2e
+    uses: digitalservicebund/ris-migration-common/.github/workflows/pipeline.yml@ef0fe293f11bbb1bb8099321967de0969f98af30
     secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       REPORTS_BUCKET_ACCESS_KEY_ID: ${{ secrets.REPORTS_BUCKET_ACCESS_KEY_ID }}
       REPORTS_BUCKET_SECRET_ACCESS_KEY: ${{ secrets.REPORTS_BUCKET_SECRET_ACCESS_KEY }}
+    permissions:
+      contents: read
+      id-token: write # secretless SonarQube authentication via GitHub OIDC
