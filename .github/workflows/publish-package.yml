@@ -13,7 +13,7 @@ jobs:
   # Runs the shared pipeline.yml before publishing; calling pipeline.yml here as well would
   # run it twice in one workflow run and fail on duplicate artifact names.
   publish:
-    uses: digitalservicebund/ris-migration-common/.github/workflows/publish-package.yml@ef0fe293f11bbb1bb8099321967de0969f98af30
+    uses: digitalservicebund/ris-migration-common/.github/workflows/publish-package.yml@cc0d374addf9c1cd29788aceeaffd84fee225b8b
     secrets:
       REPORTS_BUCKET_ACCESS_KEY_ID: ${{ secrets.REPORTS_BUCKET_ACCESS_KEY_ID }}
       REPORTS_BUCKET_SECRET_ACCESS_KEY: ${{ secrets.REPORTS_BUCKET_SECRET_ACCESS_KEY }}
